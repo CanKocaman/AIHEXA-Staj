@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIHEXA · Kurslar</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="header"><a class="brand" href="/" aria-label="AIHEXA ana sayfa"><span class="logo">A</span>AIHEXA<span class="brand-note">AKADEMİ</span></a><span class="header-note">Öğren. Geliştir. Bir adım ileri git.</span><span class="avatar" aria-label="Akademi">AX</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">ÖĞRENME ALANIN</p><h1>Bir sonraki adımın burada.</h1><p>Kursları keşfet, takvimini planla ve öğrenmek istediğin konuları paylaş.</p></div><button id="create" class="primary">+ Yeni kurs</button></section>
+<nav class="tabs" role="tablist" aria-label="Kurs kategorileri">
+<button role="tab" id="tab-CURRENT" aria-controls="panel" aria-selected="true" data-tab="CURRENT">Güncel kurslar</button>
+<button role="tab" id="tab-UPCOMING" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="UPCOMING">Gelecek kurslar</button>
+<button role="tab" id="tab-COMPLETED" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="COMPLETED">Tamamlananlar</button>
+<button role="tab" id="tab-REQUESTS" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="REQUESTS">Kurs istekleri</button>
+</nav>
+<section id="panel" role="tabpanel" aria-labelledby="tab-CURRENT" tabindex="0">
+<div class="section-head"><div><h2 id="section-title">Öğrenmeye devam et</h2><p id="subtitle">Şu anda devam eden eğitimleri burada takip et.</p></div><div class="toolbar"><label id="filter-label" hidden>Durum <select id="status-filter"><option value="">Tüm istekler</option><option value="PENDING">Bekleyen</option><option value="APPROVED">Onaylanan</option><option value="REJECTED">Reddedilen</option></select></label><button id="refresh" class="secondary">Yenile</button></div></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<div id="cards" class="cards"></div>
+<div id="empty" class="empty" hidden><span class="empty-icon">◇</span><h3 id="empty-title"></h3><p id="empty-text"></p></div>
+<div class="pagination"><span id="count"></span><div><button id="previous" class="secondary" disabled>← Önceki</button><span id="page-number"></span><button id="next" class="secondary" disabled>Sonraki →</button></div></div>
+</section>
+<aside class="callout"><span class="spark">✦</span><div><h3>Merak ettiğin bir konu mu var?</h3><p>Bir kurs isteği oluştur, öğrenme yolculuğumuzu birlikte şekillendirelim.</p></div><button id="suggest" class="secondary">Kurs isteği oluştur ↗</button></aside>
+<footer><span>AIHEXA AKADEMİ</span><span>Her yeni bilgi, yeni bir başlangıç.</span></footer>
+</main>
+<dialog id="editor"><form id="editor-form"><div class="dialog-head"><h2 id="dialog-title">Yeni kurs</h2><button type="button" id="close" class="icon-button" aria-label="Pencereyi kapat">×</button></div><p class="form-hint">Öğrenme yolculuğuna yeni bir konu ekle.</p><label>Başlık<input name="title" required maxlength="200" placeholder="Örn. Java ile backend geliştirme"></label><label>Açıklama<textarea name="description" required maxlength="4000" rows="4" placeholder="Bu eğitimde neler öğrenilecek?"></textarea></label><div id="dates" class="date-fields"><label>Başlangıç tarihi<input type="date" name="startDate" required></label><label>Bitiş tarihi<input type="date" name="endDate" required></label></div><p id="form-error" role="alert"></p><div class="form-actions"><button type="button" id="cancel" class="secondary">Vazgeç</button><button id="save" class="primary" type="submit">Kaydet</button></div></form></dialog>
+</body></html>
